@@ -262,6 +262,32 @@ body[data-test-ui='simplicity'] #main {
   overflow: hidden;
 }
 
+/* 2027 bucket-list sky — hide blog chrome so the viewport split stays intact */
+body:has([data-bucket-sky]) [data-site-chrome],
+body:has([data-bucket-sky]) .skip-link,
+body[data-bucket-sky] [data-site-chrome],
+body[data-bucket-sky] .skip-link {
+  display: none !important;
+}
+body:has([data-bucket-sky]),
+body[data-bucket-sky] {
+  overflow: hidden;
+  height: 100dvh;
+  min-height: 100dvh;
+  background: #070b1c;
+}
+html:has([data-bucket-sky]) {
+  overflow: hidden;
+  height: 100dvh;
+}
+body:has([data-bucket-sky]) #main,
+body[data-bucket-sky] #main {
+  min-height: 100dvh;
+  height: 100dvh;
+  padding: 0;
+  overflow: hidden;
+}
+
 /* —— Article body format skins (read view) —— */
 /*
  * Markdown article bodies (default + obsidian) = Docs Ladder (test-ui/h1 #07).

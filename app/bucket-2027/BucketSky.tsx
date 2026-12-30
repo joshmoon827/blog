@@ -1,12 +1,16 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { renderArticleBody } from '@/lib/renderArticleBody'
 import { isAuthoringEnabled } from '@/lib/isAuthoringEnabled'
 import {
   BUCKET_CATEGORY_IDS,
   BUCKET_CONSTELLATIONS,
+  DEFAULT_SKY_SIZE,
+  constellationLabelAt,
   constellationSlot,
+  constellationStars,
+  type SkySize,
 } from '@/lib/bucket2027Constellations'
 import type { BucketWish } from '@/lib/bucket2027Types'
 import JeyaScene from './JeyaScene'
@@ -24,6 +28,8 @@ export default function BucketSky({ initialWishes }: Props) {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const canEdit = isAuthoringEnabled()
+  const skyRef = useRef<HTMLElement>(null)
+  const [skySize, setSkySize] = useState<SkySize>(DEFAULT_SKY_SIZE)
 
   const openWish = wishes.find((wish) => wish.id === openId) ?? null
 
@@ -31,14 +37,26 @@ export default function BucketSky({ initialWishes }: Props) {
     () =>
       wishes.map((wish) => ({
         wish,
-        pos: constellationSlot(wish.category, wish.slot),
+        pos: constellationSlot(wish.category, wish.slot, skySize),
       })),
-    [wishes],
+    [wishes, skySize],
   )
 
   useEffect(() => {
     document.body.setAttribute('data-bucket-sky', '2027')
     return () => document.body.removeAttribute('data-bucket-sky')
+  }, [])
+
+  useEffect(() => {
+    const sky = skyRef.current
+    if (!sky) return
+    const update = () => {
+      setSkySize({ width: sky.clientWidth, height: sky.clientHeight })
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(sky)
+    return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
@@ -88,7 +106,7 @@ export default function BucketSky({ initialWishes }: Props) {
 
   return (
     <div className={styles.page} data-bucket-sky="2027">
-      <section className={styles.sky} aria-label="소원 별자리">
+      <section ref={skyRef} className={styles.sky} aria-label="소원 별자리">
         <header className={styles.header}>
           <p className={styles.kicker}>2027</p>
           <h1 className={styles.title}>새해 버킷리스트</h1>
@@ -98,9 +116,10 @@ export default function BucketSky({ initialWishes }: Props) {
         <svg className={styles.lines} viewBox="0 0 100 100" preserveAspectRatio="none">
           {BUCKET_CATEGORY_IDS.map((id) => {
             const constellation = BUCKET_CONSTELLATIONS[id]
+            const stars = constellationStars(id, skySize)
             return constellation.edges.map(([a, b]) => {
-              const from = constellation.slots[a]
-              const to = constellation.slots[b]
+              const from = stars[a]
+              const to = stars[b]
               if (!from || !to) return null
               return (
                 <line
@@ -117,18 +136,35 @@ export default function BucketSky({ initialWishes }: Props) {
           })}
         </svg>
 
+        {BUCKET_CATEGORY_IDS.flatMap((id) => {
+          const constellation = BUCKET_CONSTELLATIONS[id]
+          const wishStars = new Set(constellation.wishStars)
+          return constellationStars(id, skySize).flatMap((star, index) => {
+            if (wishStars.has(index)) return []
+            return [
+              <span
+                key={`${id}-sky-${star.name}`}
+                className={styles.fieldStar}
+                style={{ left: `${star.x}%`, top: `${star.y}%` }}
+                aria-hidden
+              />,
+            ]
+          })
+        })}
+
         {BUCKET_CATEGORY_IDS.map((id) => {
           const constellation = BUCKET_CONSTELLATIONS[id]
+          const labelAt = constellationLabelAt(id, skySize)
           return (
             <span
               key={id}
               className={styles.constellationLabel}
               style={{
-                left: `${constellation.labelAt.x}%`,
-                top: `${constellation.labelAt.y}%`,
+                left: `${labelAt.x}%`,
+                top: `${labelAt.y}%`,
               }}
             >
-              {constellation.label}
+              {constellation.label} · {constellation.shape}
             </span>
           )
         })}
@@ -142,7 +178,9 @@ export default function BucketSky({ initialWishes }: Props) {
             onClick={() => openStar(wish)}
             aria-label={`${wish.title} 소원 열기`}
           >
-            <span className={styles.starOrb}>{wish.icon}</span>
+            <svg className={styles.starShape} viewBox="0 0 24 24" aria-hidden>
+              <polygon points="12 1.4 14.8 8.5 22.5 9.1 16.6 14.1 18.4 21.6 12 17.5 5.6 21.6 7.4 14.1 1.5 9.1 9.2 8.5" />
+            </svg>
             <span className={styles.starTitle}>{wish.title}</span>
           </button>
         ))}

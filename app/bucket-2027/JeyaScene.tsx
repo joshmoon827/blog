@@ -1,7 +1,7 @@
 import styles from './bucket-2027.module.css'
 
-const W = 512
-const H = 80
+const W = 160
+const H = 72
 
 type Rect = { x: number; y: number; w: number; h: number; fill: string }
 
@@ -12,88 +12,85 @@ function buildScene(): Rect[] {
   }
 
   add(0, 0, W, H, '#070b1c')
-  for (let y = 22; y < H; y++) {
-    const t = (y - 22) / (H - 22)
+  for (let y = 28; y < H; y++) {
+    const t = (y - 28) / (H - 28)
     const r = Math.round(64 + t * 160)
     const g = Math.round(10 + t * 24)
     const b = Math.round(26 + t * 10)
     add(0, y, W, 1, `rgb(${r},${g},${b})`)
   }
-  add(0, 72, W, 8, '#14080c')
+  add(0, 64, W, 8, '#14080c')
 
-  add(42, 6, 16, 16, '#f3e2b0')
-  add(45, 4, 10, 2, '#f3e2b0')
-  add(45, 22, 10, 2, '#f3e2b0')
-  add(40, 9, 2, 10, '#f3e2b0')
-  add(58, 9, 2, 10, '#f3e2b0')
-  add(47, 9, 5, 4, '#fff6d8')
+  add(18, 8, 14, 14, '#f3e2b0')
+  add(20, 6, 10, 2, '#f3e2b0')
+  add(20, 22, 10, 2, '#f3e2b0')
+  add(16, 11, 2, 8, '#f3e2b0')
+  add(32, 11, 2, 8, '#f3e2b0')
+  add(22, 11, 4, 3, '#fff6d8')
 
   for (const [x, y] of [
-    [16, 5],
-    [88, 8],
-    [128, 4],
-    [368, 6],
-    [418, 9],
-    [472, 4],
-    [494, 8],
-    [310, 3],
-    [196, 6],
+    [8, 5],
+    [44, 7],
+    [58, 4],
+    [112, 6],
+    [138, 9],
+    [148, 4],
+    [96, 5],
   ] as Array<[number, number]>) {
-    add(x, y, 2, 2, '#d7def8')
+    add(x, y, 1, 1, '#d7def8')
   }
 
   const wall = '#241e28'
   const wallLite = '#3a3340'
-  for (let i = 0; i < 8; i++) {
-    add(4 + i * 12, 58 - i * 3, 14, 18 + i * 3, wall)
-    add(4 + i * 12, 58 - i * 3, 14, 2, wallLite)
-    add(494 - i * 12, 58 - i * 3, 14, 18 + i * 3, wall)
-    add(494 - i * 12, 58 - i * 3, 14, 2, wallLite)
+  for (let i = 0; i < 5; i++) {
+    add(2 + i * 6, 54 - i * 3, 8, 14 + i * 3, wall)
+    add(2 + i * 6, 54 - i * 3, 8, 1, wallLite)
+    add(150 - i * 6, 54 - i * 3, 8, 14 + i * 3, wall)
+    add(150 - i * 6, 54 - i * 3, 8, 1, wallLite)
   }
 
-  const cx = 256
+  const cx = 80
 
-  add(cx - 136, 20, 272, 8, '#09090f')
-  add(cx - 122, 13, 244, 7, '#101018')
-  add(cx - 102, 8, 204, 5, '#16161f')
-  add(cx - 74, 4, 148, 4, '#1c1c26')
-  add(cx - 38, 2, 76, 3, '#c9a24a')
-  add(cx - 12, 0, 24, 2, '#f0d27a')
-  add(cx - 144, 27, 14, 4, '#09090f')
-  add(cx + 130, 27, 14, 4, '#09090f')
-  add(cx - 132, 28, 264, 2, '#c9a24a')
+  add(cx - 46, 20, 92, 5, '#09090f')
+  add(cx - 40, 15, 80, 5, '#101018')
+  add(cx - 32, 11, 64, 4, '#16161f')
+  add(cx - 22, 8, 44, 3, '#1c1c26')
+  add(cx - 10, 5, 20, 3, '#c9a24a')
+  add(cx - 4, 3, 8, 2, '#f0d27a')
+  add(cx - 50, 24, 6, 3, '#09090f')
+  add(cx + 44, 24, 6, 3, '#09090f')
+  add(cx - 44, 25, 88, 1, '#c9a24a')
 
-  add(cx - 114, 30, 228, 4, '#6b1d22')
-  add(cx - 114, 30, 228, 1, '#c9a24a')
-  for (let x = cx - 108; x <= cx + 104; x += 10) {
-    add(x, 34, 2, 6, '#8a2a30')
+  add(cx - 36, 26, 72, 3, '#6b1d22')
+  add(cx - 36, 26, 72, 1, '#c9a24a')
+  for (let x = cx - 32; x <= cx + 30; x += 6) {
+    add(x, 29, 1, 4, '#8a2a30')
   }
-  add(cx - 114, 40, 228, 2, '#3b2418')
+  add(cx - 36, 33, 72, 2, '#3b2418')
 
-  for (const x of [cx - 90, cx - 34, cx + 24, cx + 80]) {
-    add(x, 42, 10, 30, '#7a2228')
-    add(x, 42, 3, 30, '#a33a40')
-    add(x - 2, 71, 14, 3, '#3a2418')
+  for (const x of [cx - 28, cx - 10, cx + 8, cx + 26]) {
+    add(x, 35, 4, 28, '#7a2228')
+    add(x, 35, 1, 28, '#a33a40')
+    add(x - 1, 62, 6, 2, '#3a2418')
   }
 
-  add(cx - 44, 42, 88, 3, '#3b2418')
-  add(cx - 5, 45, 10, 3, '#c9a24a')
+  add(cx - 16, 35, 32, 2, '#3b2418')
+  add(cx - 2, 37, 4, 3, '#c9a24a')
 
-  add(cx - 10, 48, 20, 3, '#e0b84e')
-  add(cx - 16, 51, 32, 3, '#d4a43a')
-  add(cx - 22, 54, 44, 3, '#d4a43a')
-  add(cx - 28, 57, 56, 4, '#d4a43a')
-  add(cx - 30, 61, 60, 7, '#d4a43a')
-  add(cx - 34, 68, 68, 4, '#b8862a')
-  add(cx - 32, 72, 64, 2, '#f3de8a')
-  add(cx - 24, 55, 8, 13, '#f0d27a')
-  add(cx + 16, 59, 8, 10, '#8a6420')
-  add(cx - 30, 64, 60, 2, '#c9a24a')
-  add(cx - 4, 74, 8, 3, '#6a4a18')
-  add(cx - 7, 77, 14, 2, '#c9a24a')
+  add(cx - 5, 40, 10, 2, '#e0b84e')
+  add(cx - 8, 42, 16, 3, '#d4a43a')
+  add(cx - 11, 45, 22, 3, '#d4a43a')
+  add(cx - 13, 48, 26, 6, '#d4a43a')
+  add(cx - 15, 54, 30, 3, '#b8862a')
+  add(cx - 14, 57, 28, 2, '#f3de8a')
+  add(cx - 10, 44, 4, 10, '#f0d27a')
+  add(cx + 7, 47, 3, 8, '#8a6420')
+  add(cx - 13, 51, 26, 1, '#c9a24a')
+  add(cx - 2, 59, 4, 3, '#6a4a18')
+  add(cx - 3, 62, 6, 1, '#c9a24a')
 
-  add(cx - 118, 75, 236, 3, '#2a1a16')
-  add(cx - 126, 78, 252, 2, '#1c1210')
+  add(cx - 40, 64, 80, 3, '#2a1a16')
+  add(cx - 44, 67, 88, 2, '#1c1210')
 
   return out
 }
@@ -106,7 +103,7 @@ export default function JeyaScene() {
       <svg
         className={styles.sceneCanvas}
         viewBox={`0 0 ${W} ${H}`}
-        preserveAspectRatio="xMidYMax slice"
+        preserveAspectRatio="xMidYMax meet"
         aria-hidden
         shapeRendering="crispEdges"
       >

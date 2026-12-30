@@ -17,8 +17,9 @@ export default function PageTransition({ children }: { children: React.ReactNode
      containing block that collapses height — skip transition on /newrite. */
   const isWriter = pathname === '/newrite' || pathname.startsWith('/newrite/')
   const isImmersiveTestUi = pathname.startsWith('/test-ui/simplicity')
+  const isBucketSky = pathname === '/bucket-2027' || pathname.startsWith('/bucket-2027/')
 
-  if (isWriter || isImmersiveTestUi) {
+  if (isWriter || isImmersiveTestUi || isBucketSky) {
     return (
       <div style={{ height: '100%', minHeight: '100dvh', overflow: 'hidden' }}>
         {children}

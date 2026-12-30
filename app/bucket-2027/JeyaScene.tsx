@@ -11,34 +11,12 @@ function buildScene(): Rect[] {
     out.push({ x, y, w, h, fill })
   }
 
-  add(0, 0, W, H, '#070b1c')
-  for (let y = 28; y < H; y++) {
-    const t = (y - 28) / (H - 28)
-    const r = Math.round(64 + t * 160)
-    const g = Math.round(10 + t * 24)
-    const b = Math.round(26 + t * 10)
-    add(0, y, W, 1, `rgb(${r},${g},${b})`)
-  }
-  add(0, 64, W, 8, '#14080c')
-
   add(18, 8, 14, 14, '#f3e2b0')
   add(20, 6, 10, 2, '#f3e2b0')
   add(20, 22, 10, 2, '#f3e2b0')
   add(16, 11, 2, 8, '#f3e2b0')
   add(32, 11, 2, 8, '#f3e2b0')
   add(22, 11, 4, 3, '#fff6d8')
-
-  for (const [x, y] of [
-    [8, 5],
-    [44, 7],
-    [58, 4],
-    [112, 6],
-    [138, 9],
-    [148, 4],
-    [96, 5],
-  ] as Array<[number, number]>) {
-    add(x, y, 1, 1, '#d7def8')
-  }
 
   const wall = '#241e28'
   const wallLite = '#3a3340'
@@ -88,9 +66,6 @@ function buildScene(): Rect[] {
   add(cx - 13, 51, 26, 1, '#c9a24a')
   add(cx - 2, 59, 4, 3, '#6a4a18')
   add(cx - 3, 62, 6, 1, '#c9a24a')
-
-  add(cx - 40, 64, 80, 3, '#2a1a16')
-  add(cx - 44, 67, 88, 2, '#1c1210')
 
   return out
 }

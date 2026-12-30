@@ -146,9 +146,8 @@
 
 .sceneCaption {
   position: absolute;
-  left: 50%;
-  bottom: 0.7rem;
-  transform: translateX(-50%);
+  right: 1.1rem;
+  bottom: 0.55rem;
   margin: 0;
   font-size: 0.75rem;
   font-weight: 650;
